@@ -2,7 +2,7 @@ The following page provides a list of improvements that would lead to version 2,
 
 ## 1 – Interactive module
 
-With this module we can create interactive plots with widgets. Currently, it leverages Holoviz’s Panel:
+With this module we can create interactive plots with widgets. Currently, users can chose to use `ipywidgets` or Holoviz’s Panel. About the latter:
 
 * Pros:
   * Cross-platform as the interactive application runs on a browser.
@@ -10,12 +10,11 @@ With this module we can create interactive plots with widgets. Currently, it lev
   * It also runs in Jupyter Notebook.
 * Cons:
   * Launching simultaneously two or more interactive applications that share parameters on the same kernel is going to make the applications “collide”, as parameters are class attributes (this comes from Holoviz’s Panel and Param architecture). This problem affects mostly Jupyter Notebook, where users might study different expressions (hence different applications) using the same parameters.
-  * Currently, when an interactive application is launched on a new browser window, it will use the entire available horizontal space, which might not be ideal.
 
 Areas of improvements:
 
 1. See if it’s possible to solve the “collision” problem mentioned above.
-2. Implement a way to integrate ``plotgrid`` with this interactive application, so that users could visualize multiple interactive-widget plots being controlled by common widgets.
+2. Implement a way to integrate ``plotgrid`` with this interactive application, so that users could visualize multiple interactive-widget plots being controlled by common widgets. This is useful to visualize different views about the same problem being studied.
 
 
 ## 2 – New functionalities
@@ -24,7 +23,7 @@ Areas of improvements:
 * 2D and 3D linear operators (the effect of a matrix on a plane/3D space)
 * Phase portrait for Ordinary Differential Equations. There is already a purely numerical implementation, [the phaseportrait module](https://github.com/phaseportrait/phaseportrait). Is it possible to integrate it into this plotting module?
 * Improve `plot_parametric_region` to better visualize complex maps.
-* Animations: the backends are already capable to deal with interactive widgets (hence parameters). It shouldn’t be difficult to implement animation functionalities, in which a parameters changes from an initial value to a final value.
+* Animations: the backends are already capable to deal with interactive widgets (hence parameters). It shouldn’t be too difficult to implement animation functionalities, in which a parameters changes from an initial value to a final value.
 
 
 ## 3 – Packaging
